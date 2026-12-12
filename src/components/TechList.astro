@@ -1,6 +1,5 @@
 ---
-import type { TechId } from '../data/technologies';
-import { techInfo, monogram } from '../lib/icons';
+import { technologies, iconUrl, type TechId } from '../data/technologies';
 
 interface Props {
   items: TechId[];
@@ -8,23 +7,14 @@ interface Props {
 }
 
 const { items, label } = Astro.props;
-const techs = items.map((id) => ({ id, ...techInfo(id) }));
 ---
 
 <ul class="tech-list" aria-label={label}>
   {
-    techs.map((t) => (
+    items.map((id) => (
       <li>
-        {t.path ? (
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <path d={t.path} />
-          </svg>
-        ) : (
-          <span class="mark" aria-hidden="true">
-            {monogram(t.label)}
-          </span>
-        )}
-        <span>{t.label}</span>
+        <img src={iconUrl(id)} height="18" alt="" decoding="async" />
+        <span>{technologies[id].label}</span>
       </li>
     ))
   }
@@ -49,24 +39,12 @@ const techs = items.map((id) => ({ id, ...techInfo(id) }));
     white-space: nowrap;
   }
 
-  svg {
+  img {
     flex: none;
-    fill: var(--ink-2);
-  }
-
-  .mark {
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    width: 16px;
-    height: 16px;
-    border: 1px solid var(--ink-2);
-    border-radius: 2px;
-    font-family: var(--mono);
-    font-size: 0.5625rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--ink-2);
+    width: auto;
+    min-width: 18px;
+    max-width: 46px;
+    height: 18px;
+    object-fit: contain;
   }
 </style>

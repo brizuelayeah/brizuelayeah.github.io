@@ -40,22 +40,10 @@ export interface Experience {
 }
 
 export interface Subject {
-  /** Academic year of the degree in which the subject was taken. */
-  year: CourseYear;
+  /** Academic year of the degree in which the subject was taken. Leave out to list subjects without years. */
+  year?: CourseYear;
   name: L;
   technologies: TechId[];
-}
-
-export interface Programme {
-  degree: L;
-  /** Track or specialisation, e.g. "Information Systems". */
-  track?: L;
-  /** Leave out when only the end date matters. */
-  start?: YearMonth;
-  end: YearMonth | null;
-  note?: L;
-  /** Subjects of the study plan, grouped by year on the page. */
-  subjects?: Subject[];
 }
 
 export interface Institution {
@@ -64,11 +52,28 @@ export interface Institution {
   shortName: string;
   logo?: ImageMetadata;
   website?: string;
-  photos: Photo[];
   location: L;
+  /** Shown with the first study listed for this institution. */
+  photos: Photo[];
+}
+
+export type StudyLevel = 'master' | 'bachelor' | 'school';
+
+export interface Study {
+  id: string;
+  level: StudyLevel;
+  /** Institution id. */
+  institution: string;
+  degree: L;
+  /** Track or specialisation, e.g. "Information Systems". */
+  track?: L;
+  /** Leave out when only the end date matters. */
+  start?: YearMonth;
+  end: YearMonth | null;
   description: L;
-  /** Most recent first. */
-  programmes: Programme[];
+  note?: L;
+  /** Subjects of the study plan, grouped by year on the page when they have one. */
+  subjects?: Subject[];
 }
 
 export interface SpokenLanguage {

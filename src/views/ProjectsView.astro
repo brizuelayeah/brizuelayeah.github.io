@@ -24,6 +24,27 @@ const counts = Object.fromEntries(tags.map((tag) => [tag, projects.filter((p) =>
       <p>{t('proj.lede')}</p>
     </header>
 
+    <div class="search" hidden data-search>
+      <label for="project-search" class="visually-hidden">{t('proj.search')}</label>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+        <path d="M13 13l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+      <input
+        id="project-search"
+        type="search"
+        placeholder={t('proj.searchPlaceholder')}
+        autocomplete="off"
+        spellcheck="false"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="project-suggestions"
+      />
+      <ul id="project-suggestions" role="listbox" aria-label={t('proj.suggestions')} hidden></ul>
+      <p class="no-results meta" hidden data-empty>{t('proj.noResults')}</p>
+    </div>
+
     <div class="filter" role="group" aria-label={t('proj.filter')} hidden data-filter>
       <span class="filter-label">{t('proj.filter')}</span>
       <button type="button" data-tag="all" aria-pressed="true">
@@ -41,7 +62,7 @@ const counts = Object.fromEntries(tags.map((tag) => [tag, projects.filter((p) =>
     <ol class="projects">
       {
         projects.map((p) => (
-          <li class="project" data-tag={p.tag}>
+          <li class="project" id={p.id} data-tag={p.tag} data-title={pick(p.title, lang)}>
             <div class="side">
               <span class={`tag tag-${p.tag}`}>{t(`proj.tag.${p.tag}`)}</span>
               <span class="mono meta">{p.year}</span>
@@ -98,24 +119,236 @@ const counts = Object.fromEntries(tags.map((tag) => [tag, projects.filter((p) =>
 </Base>
 
 <script>
+  const items = [...document.querySelectorAll<HTMLElement>('.project')];
+  let activeTag = 'all';
+  let query = '';
+
+  const normalise = (text: string) =>
+    text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+  function applyFilters() {
+    const q = normalise(query.trim());
+    let shown = 0;
+    for (const item of items) {
+      const tagOk = activeTag === 'all' || item.dataset.tag === activeTag;
+      const textOk = !q || normalise(item.dataset.title ?? '').includes(q);
+      item.hidden = !(tagOk && textOk);
+      if (!item.hidden) shown++;
+    }
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  // Tag filter
   const bar = document.querySelector<HTMLElement>('[data-filter]');
   if (bar) {
     bar.hidden = false;
     const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button')];
-    const items = [...document.querySelectorAll<HTMLElement>('.project')];
     bar.addEventListener('click', (event) => {
       const button = (event.target as HTMLElement).closest('button');
       if (!button || button.disabled) return;
-      const tag = button.dataset.tag;
+      activeTag = button.dataset.tag ?? 'all';
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      items.forEach((item) => {
-        item.hidden = tag !== 'all' && item.dataset.tag !== tag;
-      });
+      applyFilters();
     });
   }
+
+  // Search with suggestions
+  const box = document.querySelector<HTMLElement>('[data-search]');
+  const input = document.querySelector<HTMLInputElement>('#project-search');
+  const list = document.querySelector<HTMLUListElement>('#project-suggestions');
+  if (box && input && list) {
+    box.hidden = false;
+    let current = -1;
+    let matches: HTMLElement[] = [];
+
+    const close = () => {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      current = -1;
+    };
+
+    const highlight = (index: number) => {
+      const options = [...list.children] as HTMLElement[];
+      options.forEach((o, i) => o.setAttribute('aria-selected', String(i === index)));
+      current = index;
+      if (index >= 0) {
+        input.setAttribute('aria-activedescendant', options[index].id);
+        options[index].scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    };
+
+    const choose = (item: HTMLElement) => {
+      query = item.dataset.title ?? '';
+      input.value = query;
+      close();
+      applyFilters();
+      history.replaceState(null, '', `#${item.id}`);
+      item.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      item.classList.remove('flash');
+      void item.offsetWidth;
+      item.classList.add('flash');
+    };
+
+    const render = () => {
+      const q = normalise(input.value.trim());
+      list.replaceChildren();
+      if (!q) return close();
+      matches = items.filter((item) => normalise(item.dataset.title ?? '').includes(q)).slice(0, 8);
+      if (matches.length === 0) return close();
+      matches.forEach((item, i) => {
+        const title = item.dataset.title ?? '';
+        const start = normalise(title).indexOf(q);
+        const option = document.createElement('li');
+        option.id = `suggestion-${i}`;
+        option.setAttribute('role', 'option');
+        option.setAttribute('aria-selected', 'false');
+        const mark = document.createElement('mark');
+        mark.textContent = title.slice(start, start + q.length);
+        option.append(title.slice(0, start), mark, title.slice(start + q.length));
+        option.addEventListener('mousedown', (event) => {
+          event.preventDefault();
+          choose(item);
+        });
+        list.append(option);
+      });
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      current = -1;
+    };
+
+    input.addEventListener('input', () => {
+      query = input.value;
+      applyFilters();
+      render();
+    });
+    input.addEventListener('focus', render);
+    input.addEventListener('blur', close);
+    input.addEventListener('keydown', (event) => {
+      if (list.hidden && event.key !== 'Escape') return;
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        highlight((current + 1) % matches.length);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        highlight(current <= 0 ? matches.length - 1 : current - 1);
+      } else if (event.key === 'Enter') {
+        if (current >= 0) {
+          event.preventDefault();
+          choose(matches[current]);
+        } else if (matches.length === 1) {
+          event.preventDefault();
+          choose(matches[0]);
+        }
+      } else if (event.key === 'Escape') {
+        if (!list.hidden) close();
+        else {
+          input.value = '';
+          query = '';
+          applyFilters();
+        }
+      }
+    });
+  }
+
+  // Arriving from a study-plan link: briefly mark the project.
+  const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (target?.classList.contains('project')) target.classList.add('flash');
 </script>
 
 <style>
+  .search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    max-width: 34rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--field);
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--ink-3);
+    transition: border-color 120ms ease;
+  }
+
+  .search[hidden] {
+    display: none;
+  }
+
+  .search:focus-within {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+
+  .search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .search input:focus {
+    outline: none;
+  }
+
+  #project-suggestions {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 4px);
+    left: -1px;
+    right: -1px;
+    max-height: 22rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.3rem 0;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--field);
+    border-radius: 2px;
+    box-shadow: 0 6px 18px rgba(28, 27, 25, 0.08);
+  }
+
+  #project-suggestions :global(li) {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  #project-suggestions :global(li[aria-selected='true']),
+  #project-suggestions :global(li:hover) {
+    background: var(--bg-sunk);
+  }
+
+  #project-suggestions :global(mark) {
+    background: none;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .no-results {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 0;
+    font-size: 0.9375rem;
+  }
+
+  .no-results[hidden] {
+    display: none;
+  }
+
   .filter {
     display: flex;
     flex-wrap: wrap;
@@ -184,6 +417,24 @@ const counts = Object.fromEntries(tags.map((tag) => [tag, projects.filter((p) =>
 
   .project[hidden] {
     display: none;
+  }
+
+  .project {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .project:global(.flash) h2 {
+    animation: flash 1.8s ease-out;
+  }
+
+  @keyframes flash {
+    0%,
+    35% {
+      color: var(--accent);
+    }
+    100% {
+      color: var(--ink);
+    }
   }
 
   .side {

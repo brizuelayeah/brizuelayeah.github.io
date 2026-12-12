@@ -4,7 +4,7 @@ import Portrait from '../components/Portrait.astro';
 import TechList from '../components/TechList.astro';
 import { profile } from '../data/profile';
 import { experience } from '../data/experience';
-import { education } from '../data/education';
+import { studies } from '../data/education';
 import { projects } from '../data/projects';
 import { technologies, categoryOrder, type TechId } from '../data/technologies';
 import { navPages, pagePath, pick, useT } from '../i18n/ui';
@@ -20,7 +20,7 @@ const t = useT(lang);
 // Skills are collected from everything listed on the site, in registry order.
 const used = new Set<TechId>([
   ...experience.flatMap((e) => e.technologies),
-  ...education.flatMap((i) => i.programmes.flatMap((p) => (p.subjects ?? []).flatMap((s) => s.technologies))),
+  ...studies.flatMap((s) => (s.subjects ?? []).flatMap((sub) => sub.technologies)),
   ...profile.extraSkills,
   ...projects.flatMap((p) => p.technologies),
 ]);

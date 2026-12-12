@@ -13,15 +13,15 @@ export const projects: Project[] = [
     },
     tag: 'college',
     year: '2025',
-    course: { subject: { en: 'Bachelor Thesis, with Bitbrain', es: 'Trabajo Fin de Grado, con Bitbrain' }, year: 4, institution: 'EINA' },
+    course: { subject: { en: 'Bachelor Thesis', es: 'Trabajo Fin de Grado' }, year: 4, institution: 'EINA' },
     summary: {
-      en: 'Classifies people as healthy, subjective cognitive decline, mild cognitive impairment or dementia from EEG recorded at home during sleep. I compared recurrent networks on hypnograms with machine learning and deep learning models on sleep macrostructure and microstructure features. Combining both feature sets worked best: 87.7% accuracy when separating healthy and SCI from MCI and dementia.',
-      es: 'Clasifica a personas como sanas, con deterioro cognitivo subjetivo, deterioro cognitivo leve o demencia a partir del EEG registrado en casa durante el sueño. Comparé redes recurrentes sobre hipnogramas con modelos de machine learning y deep learning sobre features de macroestructura y microestructura del sueño. La combinación de ambos conjuntos dio los mejores resultados: 87,7 % de accuracy al separar sanos y SCI de MCI y demencia.',
+      en: 'Done at Bitbrain. Classifies people as healthy, subjective cognitive decline, mild cognitive impairment or dementia from EEG recorded at home during sleep. I compared recurrent networks on hypnograms with machine learning and deep learning models on sleep macrostructure and microstructure features. Combining both feature sets worked best: 87.7% accuracy when separating healthy and SCI from MCI and dementia.',
+      es: 'Realizado en Bitbrain. Clasifica a personas como sanas, con deterioro cognitivo subjetivo, deterioro cognitivo leve o demencia a partir del EEG registrado en casa durante el sueño. Comparé redes recurrentes sobre hipnogramas con modelos de machine learning y deep learning sobre features de macroestructura y microestructura del sueño. La combinación de ambos conjuntos dio los mejores resultados: 87,7 % de accuracy al separar sanos y SCI de MCI y demencia.',
     },
     technologies: ['python', 'pandas', 'numpy', 'scikitlearn', 'tensorflow', 'keras'],
     links: [
-      { kind: 'report', href: doc('bachelor-thesis-eeg-sleep.pdf'), lang: 'es' },
-      { kind: 'slides', href: doc('bachelor-thesis-eeg-sleep-slides.pdf'), lang: 'es' },
+      { kind: 'report', href: doc('bachelor-thesis-eeg-sleep.pdf'), lang: 'en' },
+      { kind: 'slides', href: doc('bachelor-thesis-eeg-sleep-slides.pdf'), lang: 'en' },
     ],
   },
   {
