@@ -1,0 +1,264 @@
+---
+import Base from '../layouts/Base.astro';
+import Portrait from '../components/Portrait.astro';
+import TechList from '../components/TechList.astro';
+import { profile } from '../data/profile';
+import { experience } from '../data/experience';
+import { education } from '../data/education';
+import { projects } from '../data/projects';
+import { technologies, categoryOrder, type TechId } from '../data/technologies';
+import { navPages, pagePath, pick, useT } from '../i18n/ui';
+import type { Lang } from '../data/types';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useT(lang);
+
+// Skills are collected from everything listed on the site, in registry order.
+const used = new Set<TechId>([
+  ...experience.flatMap((e) => e.technologies),
+  ...education.flatMap((i) => i.subjects.flatMap((s) => s.technologies)),
+  ...projects.flatMap((p) => p.technologies),
+]);
+const ordered = (Object.keys(technologies) as TechId[]).filter((id) => used.has(id));
+const groups = categoryOrder
+  .map((cat) => ({ cat, items: ordered.filter((id) => technologies[id].category === cat) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<Base lang={lang} page="home" title={t('home.title')} description={t('home.description')}>
+  <section class="wrap hero">
+    <div class="intro">
+      <h1>{profile.name}</h1>
+      <p class="role">{pick(profile.role, lang)}</p>
+      <div class="text">
+        {profile.intro.map((p) => <p>{pick(p, lang)}</p>)}
+      </div>
+      <ul class="links">
+        <li><a href={pagePath(lang, 'contact')}>{t('home.writeToMe')}</a></li>
+        <li><a class="external" href={profile.links.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a class="external" href={profile.links.github} rel="me noopener" target="_blank">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="photo">
+      <Portrait label={t('home.photoLabel')} />
+    </div>
+  </section>
+
+  <section class="wrap split" aria-labelledby="skills">
+    <div class="split-head">
+      <h2 id="skills">{t('home.skills')}</h2>
+      <p class="meta">{t('home.skillsNote')}</p>
+    </div>
+    <dl class="skill-groups">
+      {
+        groups.map((g) => (
+          <div class="group">
+            <dt>{t(`cat.${g.cat}`)}</dt>
+            <dd>
+              <TechList items={g.items} />
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="wrap split" aria-labelledby="index">
+    <div class="split-head">
+      <h2 id="index">{t('home.index')}</h2>
+    </div>
+    <ul class="index">
+      {
+        navPages.map((p) => (
+          <li>
+            <a href={pagePath(lang, p)}>
+              <span class="index-title">{t(`nav.${p}`)}</span>
+              <span class="index-text">{t(`home.index.${p}`)}</span>
+              <span class="arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    column-gap: clamp(2rem, 7vw, 7rem);
+    align-items: start;
+    padding-block: clamp(3.5rem, 9vw, 7.5rem) var(--space);
+  }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 5.75rem);
+    font-weight: 450;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .role {
+    margin-top: 1.25rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    color: var(--ink-2);
+    max-width: 30rem;
+  }
+
+  .text {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    max-width: 36rem;
+    font-size: 1.125rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 500;
+  }
+
+  .photo {
+    margin-top: clamp(0rem, 5vw, 4.5rem);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    column-gap: clamp(2rem, 5vw, 4rem);
+    row-gap: 1.5rem;
+    padding-block: 2.5rem var(--space);
+    border-top: 1px solid var(--rule-strong);
+    max-width: calc(var(--max) - 2 * var(--gutter));
+    width: calc(100% - 2 * var(--gutter));
+    padding-inline: 0;
+  }
+
+  .split-head h2 {
+    font-size: 1.75rem;
+  }
+
+  .split-head p {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    max-width: 18rem;
+  }
+
+  .skill-groups {
+    margin: 0;
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .group:first-child {
+    padding-top: 0.25rem;
+  }
+
+  dt {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .index {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .index li {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .index a {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
+    gap: 0.25rem 2rem;
+    align-items: baseline;
+    padding: 1.1rem 0.75rem;
+    margin-inline: -0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 120ms ease;
+  }
+
+  .index a:hover {
+    background: var(--bg-sunk);
+  }
+
+  .index-title {
+    font-family: var(--serif);
+    font-size: 1.375rem;
+  }
+
+  .index-text {
+    color: var(--ink-2);
+  }
+
+  .arrow {
+    color: var(--ink-3);
+    transition: transform 120ms ease, color 120ms ease;
+  }
+
+  .index a:hover .arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 56rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 3rem;
+    }
+    .photo {
+      max-width: 20rem;
+      margin-top: 0;
+      grid-row: 1;
+    }
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .split-head p {
+      max-width: 36rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .group,
+    .index a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .arrow {
+      display: none;
+    }
+    .photo {
+      max-width: 9.5rem;
+    }
+  }
+</style>

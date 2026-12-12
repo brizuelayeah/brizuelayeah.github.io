@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { pagePath, useT } from '../i18n/ui';
+
+const en = useT('en');
+const es = useT('es');
+---
+
+<Base lang="en" page={null} title={en('notFound.title')} description={en('notFound.text')}>
+  <div class="wrap page-head">
+    <h1>{en('notFound.title')}</h1>
+    <p>{en('notFound.text')} <a href={pagePath('en', 'home')}>{en('notFound.back')}</a>.</p>
+    <p lang="es">{es('notFound.text')} <a href={pagePath('es', 'home')}>{es('notFound.back')}</a>.</p>
+  </div>
+</Base>

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<figure class="portrait">
+  {
+    profile.photo ? (
+      <Image src={profile.photo} alt={profile.name} widths={[360, 540, 720]} sizes="(min-width: 60rem) 22rem, 80vw" />
+    ) : (
+      <div class="placeholder" role="img" aria-label={`${label}: ${profile.name}`}>
+        <span class="initials">{profile.initials}</span>
+        <span class="mono caption">{label}</span>
+      </div>
+    )
+  }
+</figure>
+
+<style>
+  .portrait {
+    margin: 0;
+  }
+
+  .portrait :global(img),
+  .placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .placeholder {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: var(--bg-sunk);
+    border: 1px solid var(--rule);
+  }
+
+  .initials {
+    font-family: var(--serif);
+    font-size: clamp(4rem, 9vw, 6.5rem);
+    font-weight: 400;
+    color: #c4bfb4;
+    letter-spacing: -0.03em;
+  }
+
+  .caption {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.875rem;
+    color: var(--ink-3);
+  }
+</style>

@@ -1,0 +1,284 @@
+---
+import Base from '../layouts/Base.astro';
+import TechList from '../components/TechList.astro';
+import { projects } from '../data/projects';
+import { profile } from '../data/profile';
+import { siGithub } from 'simple-icons';
+import { pick, useT } from '../i18n/ui';
+import type { Lang, ProjectTag } from '../data/types';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useT(lang);
+const tags: ProjectTag[] = ['personal', 'business', 'college'];
+const counts = Object.fromEntries(tags.map((tag) => [tag, projects.filter((p) => p.tag === tag).length]));
+---
+
+<Base lang={lang} page="projects" title={t('proj.title')} description={t('proj.lede')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('proj.title')}</h1>
+      <p>{t('proj.lede')}</p>
+    </header>
+
+    <div class="filter" role="group" aria-label={t('proj.filter')} hidden data-filter>
+      <span class="filter-label">{t('proj.filter')}</span>
+      <button type="button" data-tag="all" aria-pressed="true">
+        {t('proj.all')} <span class="count">{projects.length}</span>
+      </button>
+      {
+        tags.map((tag) => (
+          <button type="button" data-tag={tag} aria-pressed="false" disabled={counts[tag] === 0}>
+            {t(`proj.tag.${tag}`)} <span class="count">{counts[tag]}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <ol class="projects">
+      {
+        projects.map((p) => (
+          <li class="project" data-tag={p.tag}>
+            <div class="side">
+              <span class={`tag tag-${p.tag}`}>{t(`proj.tag.${p.tag}`)}</span>
+              <span class="mono meta">{p.year}</span>
+            </div>
+            <article class="main">
+              <h2>{pick(p.title, lang)}</h2>
+              <p class="summary">{pick(p.summary, lang)}</p>
+              <TechList items={p.technologies} />
+            </article>
+            {p.links && (
+              <ul class="links">
+                {p.links.repo && (
+                  <li>
+                    <a class="external" href={p.links.repo} rel="noopener" target="_blank">
+                      {t('proj.repo')}
+                    </a>
+                  </li>
+                )}
+                {p.links.demo && (
+                  <li>
+                    <a class="external" href={p.links.demo} rel="noopener" target="_blank">
+                      {t('proj.demo')}
+                    </a>
+                  </li>
+                )}
+                {p.links.report && (
+                  <li>
+                    <a class="external" href={p.links.report} rel="noopener" target="_blank">
+                      {t('proj.report')}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+
+    <section class="github" aria-labelledby="github">
+      <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
+        <path d={siGithub.path} />
+      </svg>
+      <div>
+        <h2 id="github">{t('proj.github.title')}</h2>
+        <p class="meta">{t('proj.github.text')}</p>
+      </div>
+      <a class="external gh-link" href={profile.links.github} rel="me noopener" target="_blank">
+        {profile.links.github.replace('https://', '')}
+      </a>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filter]');
+  if (bar) {
+    bar.hidden = false;
+    const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button')];
+    const items = [...document.querySelectorAll<HTMLElement>('.project')];
+    bar.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest('button');
+      if (!button || button.disabled) return;
+      const tag = button.dataset.tag;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      items.forEach((item) => {
+        item.hidden = tag !== 'all' && item.dataset.tag !== tag;
+      });
+    });
+  }
+</script>
+
+<style>
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .filter[hidden] {
+    display: none;
+  }
+
+  .filter-label {
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+
+  button {
+    padding: 0.2rem 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  button:hover:not(:disabled) {
+    color: var(--ink);
+    border-bottom-color: var(--ink-3);
+  }
+
+  button[aria-pressed='true'] {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  button:disabled {
+    color: var(--field);
+    cursor: default;
+  }
+
+  .count {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    margin-left: 0.15rem;
+  }
+
+  .projects {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr);
+    column-gap: clamp(2rem, 5vw, 4rem);
+    row-gap: 1rem;
+    padding-block: clamp(2rem, 4vw, 2.75rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .project[hidden] {
+    display: none;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .tag-personal {
+    color: var(--tag-personal);
+  }
+
+  .tag-business {
+    color: var(--tag-business);
+  }
+
+  .tag-college {
+    color: var(--tag-college);
+  }
+
+  .main {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  }
+
+  .summary {
+    color: var(--ink-2);
+    max-width: 38rem;
+  }
+
+  .links {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 500;
+  }
+
+  .github {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: var(--space);
+    padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+    background: var(--bg-sunk);
+    border-radius: var(--radius);
+  }
+
+  .github svg {
+    fill: var(--ink);
+  }
+
+  .github h2 {
+    font-size: 1.5rem;
+  }
+
+  .github p {
+    margin-top: 0.25rem;
+  }
+
+  .gh-link {
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 52rem) {
+    .project {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .github {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

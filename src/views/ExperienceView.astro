@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoMark from '../components/LogoMark.astro';
+import TechList from '../components/TechList.astro';
+import { experience } from '../data/experience';
+import { formatRange, pick, useT } from '../i18n/ui';
+import type { Lang } from '../data/types';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<Base lang={lang} page="experience" title={t('exp.title')} description={t('exp.lede')}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('exp.title')}</h1>
+      <p>{t('exp.lede')}</p>
+    </header>
+
+    <ol class="entries">
+      {
+        experience.map((job) => (
+          <li class="entry">
+            <div class="when">
+              <p class="mono dates">{formatRange(job.start, job.end, lang)}</p>
+              <p class="place">{pick(job.location, lang)}</p>
+            </div>
+            <article class="body">
+              <header class="head">
+                <LogoMark src={job.logo} name={job.company} height={44} />
+                <div>
+                  <h2>
+                    {job.website ? (
+                      <a href={job.website} rel="noopener" target="_blank">
+                        {job.company}
+                      </a>
+                    ) : (
+                      job.company
+                    )}
+                  </h2>
+                  <ul class="roles">
+                    {job.roles.map((r) => (
+                      <li>
+                        <span class="role">{pick(r.title, lang)}</span>
+                        {r.start && job.roles.length > 1 && (
+                          <span class="mono meta">{formatRange(r.start, r.end ?? null, lang)}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </header>
+
+              <p class="about">{pick(job.about, lang)}</p>
+
+              <div class="learnt">
+                <h3 class="label">{t('exp.learnt')}</h3>
+                <p>{pick(job.learnt, lang)}</p>
+                {job.skills.length > 0 && (
+                  <ul class="skills">
+                    {job.skills.map((s) => (
+                      <li>{pick(s, lang)}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div>
+                <h3 class="label">{t('exp.technologies')}</h3>
+                <TechList items={job.technologies} label={t('exp.technologies')} />
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    column-gap: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .when {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+
+  .dates {
+    color: var(--ink);
+  }
+
+  .place {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .body {
+    display: grid;
+    gap: 1.75rem;
+    max-width: 44rem;
+  }
+
+  .head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .head :global(.logo) {
+    max-width: 9rem;
+  }
+
+  h2 {
+    font-size: clamp(1.625rem, 3vw, 2rem);
+  }
+
+  h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    text-decoration: underline;
+  }
+
+  .roles {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .roles li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.9rem;
+  }
+
+  .role {
+    font-weight: 500;
+  }
+
+  .about {
+    color: var(--ink-2);
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skills li {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    background: var(--surface);
+  }
+
+  @media (max-width: 48rem) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1.25rem;
+    }
+    .when {
+      position: static;
+    }
+  }
+</style>

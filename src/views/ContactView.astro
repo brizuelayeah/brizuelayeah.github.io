@@ -1,0 +1,249 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+import { useT } from '../i18n/ui';
+import type { Lang } from '../data/types';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useT(lang);
+const configured = profile.web3formsKey.trim().length > 0;
+---
+
+<Base lang={lang} page="contact" title={t('contact.title')} description={t('contact.lede')}>
+  <div class="wrap layout">
+    <header class="intro">
+      <h1>{t('contact.title')}</h1>
+      <p class="lede">{t('contact.lede')}</p>
+      <p class="meta elsewhere">
+        {t('contact.elsewhere')}{' '}
+        <a class="external" href={profile.links.linkedin} rel="me noopener" target="_blank">LinkedIn</a>{' '}
+        {t('contact.and')}{' '}
+        <a class="external" href={profile.links.github} rel="me noopener" target="_blank">GitHub</a>.
+      </p>
+    </header>
+
+    <form
+      class="form"
+      method="POST"
+      action="https://api.web3forms.com/submit"
+      data-contact
+      data-sending={t('contact.sending')}
+      data-success={t('contact.success')}
+      data-error={t('contact.error')}
+    >
+      <input type="hidden" name="access_key" value={profile.web3formsKey} />
+      <input type="hidden" name="from_name" value={`${profile.name} portfolio`} />
+      <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="row two">
+        <div class="field">
+          <label for="name">{t('contact.name')}</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="email">{t('contact.email')}</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="subject">{t('contact.subject')}</label>
+        <input id="subject" name="subject" type="text" required maxlength="200" />
+      </div>
+      <div class="field">
+        <label for="message">{t('contact.message')}</label>
+        <textarea id="message" name="message" rows="8" required maxlength="5000"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" disabled={!configured}>{t('contact.send')}</button>
+        <p class="status" role="status" aria-live="polite" data-status>
+          {!configured && t('contact.notConfigured')}
+        </p>
+      </div>
+    </form>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.textContent;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      if (data.botcheck) return;
+
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? '';
+      status.textContent = '';
+      status.classList.remove('error', 'ok');
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message);
+        form.reset();
+        status.textContent = form.dataset.success ?? '';
+        status.classList.add('ok');
+      } catch {
+        status.textContent = form.dataset.error ?? '';
+        status.classList.add('error');
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem clamp(2.5rem, 7vw, 6rem);
+    padding-top: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    margin-top: 1.25rem;
+    font-size: 1.1875rem;
+    color: var(--ink-2);
+  }
+
+  .elsewhere {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9375rem;
+  }
+
+  .form {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+    padding-top: 0.75rem;
+  }
+
+  .row.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--field);
+    border-radius: 2px;
+    background: var(--surface);
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color 120ms ease;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 10rem;
+  }
+
+  input:hover,
+  textarea:hover {
+    border-color: var(--ink-3);
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+    border-color: var(--accent);
+  }
+
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  button {
+    padding: 0.8rem 1.6rem;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--bg);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+
+  button:hover:not(:disabled) {
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .status {
+    flex: 1 1 16rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .status:global(.ok) {
+    color: var(--accent);
+  }
+
+  .status:global(.error) {
+    color: #9b2c1f;
+  }
+
+  @media (max-width: 52rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .row.two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
