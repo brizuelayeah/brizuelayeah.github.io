@@ -19,6 +19,6 @@ export function techInfo(id: TechId) {
 /** One or two letters for technologies without a brand icon. */
 export function monogram(label: string) {
   const clean = label.replace(/[^A-Za-z0-9+#]/g, ' ').trim();
-  const words = clean.split(/\s+/);
+  const words = clean.split(/\s+/).filter((w) => !['and', 'of', 'the'].includes(w.toLowerCase()));
   return (words.length > 1 ? words[0][0] + words[1][0] : clean.slice(0, 2)).toUpperCase();
 }

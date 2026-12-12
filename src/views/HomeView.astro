@@ -20,7 +20,8 @@ const t = useT(lang);
 // Skills are collected from everything listed on the site, in registry order.
 const used = new Set<TechId>([
   ...experience.flatMap((e) => e.technologies),
-  ...education.flatMap((i) => i.subjects.flatMap((s) => s.technologies)),
+  ...education.flatMap((i) => i.programmes.flatMap((p) => (p.subjects ?? []).flatMap((s) => s.technologies))),
+  ...profile.extraSkills,
   ...projects.flatMap((p) => p.technologies),
 ]);
 const ordered = (Object.keys(technologies) as TechId[]).filter((id) => used.has(id));

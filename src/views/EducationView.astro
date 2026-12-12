@@ -5,7 +5,7 @@ import LogoMark from '../components/LogoMark.astro';
 import TechList from '../components/TechList.astro';
 import { education } from '../data/education';
 import { languages } from '../data/languages';
-import { formatRange, pick, useT, type StringKey } from '../i18n/ui';
+import { formatMonth, formatRange, pick, useT, type StringKey } from '../i18n/ui';
 import type { Lang, Subject } from '../data/types';
 
 interface Props {
@@ -31,17 +31,28 @@ function byYear(subjects: Subject[]) {
     {
       education.map((inst) => (
         <section class="institution" aria-labelledby={`inst-${inst.id}`}>
-          <div class="overview">
+          <div class:list={['overview', { 'no-photos': inst.photos.length === 0 }]}>
             <div class="facts">
-              <LogoMark src={inst.logo} name={inst.shortName} height={72} />
+              {inst.logo && <LogoMark src={inst.logo} name={inst.shortName} height={64} />}
               <h2 id={`inst-${inst.id}`}>{pick(inst.name, lang)}</h2>
-              <p class="degree">{pick(inst.degree, lang)}</p>
-              <p class="mono meta">
-                {formatRange(inst.start, inst.end, lang)}
-                <br />
-                {pick(inst.location, lang)}
-              </p>
+              <p class="mono meta">{pick(inst.location, lang)}</p>
               <p class="description">{pick(inst.description, lang)}</p>
+              <ul class="programmes">
+                {inst.programmes.map((prog) => (
+                  <li>
+                    <p class="degree">{pick(prog.degree, lang)}</p>
+                    {prog.track && (
+                      <p class="track">
+                        {t('edu.track')}: {pick(prog.track, lang)}
+                      </p>
+                    )}
+                    <p class="mono meta">
+                      {prog.start ? formatRange(prog.start, prog.end, lang) : `${t('edu.graduated')} ${formatMonth(prog.end!, lang)}`}
+                    </p>
+                    {prog.note && <p class="note">{pick(prog.note, lang)}</p>}
+                  </li>
+                ))}
+              </ul>
               {inst.website && (
                 <p>
                   <a class="external" href={inst.website} rel="noopener" target="_blank">
@@ -50,52 +61,59 @@ function byYear(subjects: Subject[]) {
                 </p>
               )}
             </div>
-            <div class={`photos count-${inst.photos.length}`}>
-              {inst.photos.map((photo, i) => (
-                <figure style={`--natural:${photo.src.width}px`}>
-                  <Image
-                    src={photo.src}
-                    alt={pick(photo.alt, lang)}
-                    widths={[480, 800, 1200].filter((w) => w <= photo.src.width)}
-                    sizes={i === 0 ? '(min-width: 60rem) 40rem, 92vw' : '(min-width: 60rem) 20rem, 92vw'}
-                  />
-                  {photo.caption && <figcaption class="mono">{pick(photo.caption, lang)}</figcaption>}
-                </figure>
-              ))}
-            </div>
+            {inst.photos.length > 0 && (
+              <div class="photos">
+                {inst.photos.map((photo, i) => (
+                  <figure style={`--natural:${photo.src.width}px`}>
+                    <Image
+                      src={photo.src}
+                      alt={pick(photo.alt, lang)}
+                      widths={[480, 800, 1200].filter((w) => w <= photo.src.width)}
+                      sizes={i === 0 ? '(min-width: 60rem) 40rem, 92vw' : '(min-width: 60rem) 20rem, 92vw'}
+                      class:list={[{ lead: i === 0 && inst.photos.length > 1 }]}
+                    />
+                    {photo.caption && <figcaption class="mono">{pick(photo.caption, lang)}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
           </div>
 
-          {inst.subjects.length > 0 && (
-            <div class="plan">
-              <h3 class="label">{t('edu.studyPlan')}</h3>
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">{t('edu.year')}</th>
-                    <th scope="col">{t('edu.subject')}</th>
-                    <th scope="col">{t('edu.technologies')}</th>
-                  </tr>
-                </thead>
-                {byYear(inst.subjects).map((group) => (
-                  <tbody>
-                    {group.subjects.map((s, i) => (
-                      <tr>
-                        {i === 0 && (
-                          <th scope="rowgroup" rowspan={group.subjects.length} class="year">
-                            {t(`edu.year.${group.year}` as StringKey)}
-                          </th>
-                        )}
-                        <td class="subject">{pick(s.name, lang)}</td>
-                        <td>
-                          <TechList items={s.technologies} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                ))}
-              </table>
-            </div>
-          )}
+          {inst.programmes
+            .filter((prog) => prog.subjects && prog.subjects.length > 0)
+            .map((prog) => (
+              <div class="plan">
+                <h3 class="label">
+                  {t('edu.studyPlan')}: {pick(prog.degree, lang)}
+                </h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('edu.year')}</th>
+                      <th scope="col">{t('edu.subject')}</th>
+                      <th scope="col">{t('edu.technologies')}</th>
+                    </tr>
+                  </thead>
+                  {byYear(prog.subjects!).map((group) => (
+                    <tbody>
+                      {group.subjects.map((sub, i) => (
+                        <tr>
+                          {i === 0 && (
+                            <th scope="rowgroup" rowspan={group.subjects.length} class="year">
+                              {t(`edu.year.${group.year}` as StringKey)}
+                            </th>
+                          )}
+                          <td class="subject">{pick(sub.name, lang)}</td>
+                          <td>
+                            <TechList items={sub.technologies} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  ))}
+                </table>
+              </div>
+            ))}
         </section>
       ))
     }
@@ -137,7 +155,7 @@ function byYear(subjects: Subject[]) {
   }
 
   .facts :global(.logo) {
-    max-width: 14rem;
+    max-width: 15rem;
     margin-bottom: 0.5rem;
   }
 
@@ -145,10 +163,43 @@ function byYear(subjects: Subject[]) {
     font-size: clamp(1.625rem, 3vw, 2.125rem);
   }
 
+  .no-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .no-photos .facts {
+    max-width: 40rem;
+  }
+
+  .programmes {
+    display: grid;
+    gap: 1.1rem;
+    width: 100%;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .programmes li {
+    display: grid;
+    gap: 0.2rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+  }
+
+  .programmes li:first-child {
+    border-left-color: var(--ink);
+  }
+
   .degree {
     font-family: var(--serif);
-    font-style: italic;
     font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .track,
+  .note {
+    font-size: 0.9375rem;
     color: var(--ink-2);
   }
 
@@ -173,7 +224,7 @@ function byYear(subjects: Subject[]) {
     border-radius: var(--radius);
   }
 
-  .count-2 figure:first-child :global(img) {
+  figure :global(img.lead) {
     aspect-ratio: 16 / 9;
     object-fit: cover;
   }
@@ -185,6 +236,16 @@ function byYear(subjects: Subject[]) {
 
   .plan {
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .plan h3 {
+    margin-bottom: 1rem;
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--ink);
   }
 
   table {

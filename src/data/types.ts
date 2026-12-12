@@ -9,6 +9,8 @@ export type L = Record<Lang, string>;
 /** Year and month, e.g. "2024-09". */
 export type YearMonth = `${number}-${number}`;
 
+export type CourseYear = 1 | 2 | 3 | 4 | 5;
+
 export interface Photo {
   src: ImageMetadata;
   alt: L;
@@ -18,12 +20,15 @@ export interface Photo {
 export interface Experience {
   id: string;
   company: string;
+  /** Short descriptor shown next to the company name, e.g. "neurotechnology". */
+  sector?: L;
   logo?: ImageMetadata;
   website?: string;
   location: L;
   start: YearMonth;
   /** null means the job is ongoing. */
   end: YearMonth | null;
+  /** Most recent role first. Role dates are optional. */
   roles: { title: L; start?: YearMonth; end?: YearMonth | null }[];
   /** One or two sentences on what the company does. */
   about: L;
@@ -36,9 +41,21 @@ export interface Experience {
 
 export interface Subject {
   /** Academic year of the degree in which the subject was taken. */
-  year: 1 | 2 | 3 | 4 | 5;
+  year: CourseYear;
   name: L;
   technologies: TechId[];
+}
+
+export interface Programme {
+  degree: L;
+  /** Track or specialisation, e.g. "Information Systems". */
+  track?: L;
+  /** Leave out when only the end date matters. */
+  start?: YearMonth;
+  end: YearMonth | null;
+  note?: L;
+  /** Subjects of the study plan, grouped by year on the page. */
+  subjects?: Subject[];
 }
 
 export interface Institution {
@@ -48,12 +65,10 @@ export interface Institution {
   logo?: ImageMetadata;
   website?: string;
   photos: Photo[];
-  degree: L;
-  start: YearMonth;
-  end: YearMonth | null;
   location: L;
   description: L;
-  subjects: Subject[];
+  /** Most recent first. */
+  programmes: Programme[];
 }
 
 export interface SpokenLanguage {
@@ -64,12 +79,26 @@ export interface SpokenLanguage {
 
 export type ProjectTag = 'personal' | 'business' | 'college';
 
+export type LinkKind = 'repo' | 'demo' | 'report' | 'slides' | 'file';
+
+export interface ProjectLink {
+  kind: LinkKind;
+  href: string;
+  /** Language of the document, when it differs from the page. */
+  lang?: Lang;
+  /** Overrides the default label for the kind. */
+  label?: L;
+}
+
 export interface Project {
   id: string;
   title: L;
   tag: ProjectTag;
+  /** Calendar year, or a range such as "2023–24". */
   year: string;
+  /** For college projects: the subject and the year of the degree. */
+  course?: { subject: L; year: CourseYear; institution: string };
   summary: L;
   technologies: TechId[];
-  links?: { repo?: string; demo?: string; report?: string };
+  links?: ProjectLink[];
 }

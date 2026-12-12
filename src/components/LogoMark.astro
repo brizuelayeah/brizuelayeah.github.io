@@ -5,11 +5,16 @@ import type { ImageMetadata } from 'astro';
 interface Props {
   src?: ImageMetadata;
   name: string;
-  /** Rendered height in px. */
+  /** Rendered height in px (the maximum height when maxWidth is set). */
   height?: number;
+  /** Fit the logo inside a height x maxWidth box, so wide and tall logos look balanced. */
+  maxWidth?: number;
 }
 
-const { src, name, height = 48 } = Astro.props;
+const { src, name, height = 48, maxWidth } = Astro.props;
+const style = maxWidth
+  ? `width:auto;height:auto;max-height:${height}px;max-width:min(100%, ${maxWidth}px)`
+  : `height:${height}px`;
 const initials = name
   .split(/\s+/)
   .filter(Boolean)
@@ -21,7 +26,7 @@ const initials = name
 
 {
   src ? (
-    <Image class="logo" src={src} alt={`${name} logo`} height={height * 2} style={`height:${height}px`} />
+    <Image class="logo" src={src} alt={`${name} logo`} height={height * 2} style={style} />
   ) : (
     <span class="logo-placeholder" style={`width:${height}px;height:${height}px`} aria-hidden="true">
       {initials}
