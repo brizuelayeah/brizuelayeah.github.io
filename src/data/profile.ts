@@ -38,5 +38,5 @@ export const profile: {
     github: 'https://github.com/brizuelayeah',
     linkedin: 'https://www.linkedin.com/in/oscar-brizuela/',
   },
-  web3formsKey: '',
+  web3formsKey: 'f1f16fb7-b8ed-45dc-9f7d-a88feed00b33',
 };
