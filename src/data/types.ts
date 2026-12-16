@@ -9,6 +9,9 @@ export type L = Record<Lang, string>;
 /** Year and month, e.g. "2024-09". */
 export type YearMonth = `${number}-${number}`;
 
+/** Countries with a flag in public/flags/. */
+export type Country = 'es' | 'fr' | 'gb' | 'it' | 'tr';
+
 export type CourseYear = 1 | 2 | 3 | 4 | 5;
 
 export interface Photo {
@@ -25,6 +28,7 @@ export interface Experience {
   logo?: ImageMetadata;
   website?: string;
   location: L;
+  country: Country;
   start: YearMonth;
   /** null means the job is ongoing. */
   end: YearMonth | null;
@@ -34,9 +38,14 @@ export interface Experience {
   about: L;
   /** What I learnt there. */
   learnt: L;
-  /** Concepts and skills, as short phrases. */
-  skills: L[];
   technologies: TechId[];
+}
+
+export interface Volunteering {
+  id: string;
+  title: L;
+  location: L;
+  country: Country;
 }
 
 export interface Subject {
@@ -78,6 +87,7 @@ export interface Study {
 
 export interface SpokenLanguage {
   name: L;
+  country: Country;
   level: L;
   note?: L;
 }
@@ -101,8 +111,8 @@ export interface Project {
   tag: ProjectTag;
   /** Calendar year, or a range such as "2023–24". */
   year: string;
-  /** For college projects: the subject and the year of the degree. */
-  course?: { subject: L; year: CourseYear; institution: string };
+  /** For college projects: the degree, the subject and the year of the degree. */
+  course?: { level: 'bachelor' | 'master'; subject: L; year: CourseYear; institution: string };
   summary: L;
   technologies: TechId[];
   links?: ProjectLink[];

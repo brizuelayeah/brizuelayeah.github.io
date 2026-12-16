@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import Flag from '../components/Flag.astro';
 import LogoMark from '../components/LogoMark.astro';
 import TechList from '../components/TechList.astro';
-import { experience } from '../data/experience';
+import { experience, volunteering } from '../data/experience';
 import { formatRange, pick, useT } from '../i18n/ui';
 import type { Lang } from '../data/types';
 
@@ -27,7 +28,10 @@ const t = useT(lang);
           <li class="entry">
             <div class="when">
               <p class="mono dates">{formatRange(job.start, job.end, lang)}</p>
-              <p class="place">{pick(job.location, lang)}</p>
+              <p class="place">
+                <Flag country={job.country} />
+                {pick(job.location, lang)}
+              </p>
             </div>
             <article class="body">
               <header class="head">
@@ -59,13 +63,6 @@ const t = useT(lang);
               <div class="learnt">
                 <h3 class="label">{t('exp.learnt')}</h3>
                 <p>{pick(job.learnt, lang)}</p>
-                {job.skills.length > 0 && (
-                  <ul class="skills">
-                    {job.skills.map((s) => (
-                      <li>{pick(s, lang)}</li>
-                    ))}
-                  </ul>
-                )}
               </div>
 
               {job.technologies.length > 0 && (
@@ -79,7 +76,23 @@ const t = useT(lang);
         ))
       }
     </ol>
-    <p class="aside meta">{t('exp.volunteering')}</p>
+
+    <section class="volunteering" aria-labelledby="volunteering">
+      <h2 id="volunteering">{t('exp.volunteering')}</h2>
+      <ul>
+        {
+          volunteering.map((v) => (
+            <li>
+              <span>{pick(v.title, lang)}</span>
+              <span class="place">
+                <Flag country={v.country} />
+                {pick(v.location, lang)}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </div>
 </Base>
 
@@ -109,6 +122,9 @@ const t = useT(lang);
   }
 
   .place {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-top: 0.25rem;
     font-size: 0.9375rem;
     color: var(--ink-2);
@@ -132,9 +148,40 @@ const t = useT(lang);
     color: var(--ink-2);
   }
 
-  .aside {
-    padding-top: 2rem;
+  .volunteering {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    gap: 0.75rem clamp(2rem, 5vw, 4rem);
+    padding-top: 2.25rem;
+  }
+
+  .volunteering h2 {
+    font-size: 1.125rem;
+  }
+
+  .volunteering ul {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 44rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .volunteering li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.25rem;
+  }
+
+  .volunteering li > span:first-child {
+    min-width: 12rem;
+  }
+
+  .volunteering .place {
+    margin-top: 0;
   }
 
   h2 {
@@ -173,24 +220,6 @@ const t = useT(lang);
     color: var(--ink-2);
   }
 
-  .skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .skills li {
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    font-size: 0.875rem;
-    color: var(--ink-2);
-    background: var(--surface);
-  }
-
   @media (max-width: 48rem) {
     .entry {
       grid-template-columns: minmax(0, 1fr);
@@ -198,6 +227,9 @@ const t = useT(lang);
     }
     .when {
       position: static;
+    }
+    .volunteering {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

@@ -13,7 +13,7 @@ export const projects: Project[] = [
     },
     tag: 'college',
     year: '2025',
-    course: { subject: { en: 'Bachelor Thesis', es: 'Trabajo Fin de Grado' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Bachelor Thesis', es: 'Trabajo Fin de Grado' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Done at Bitbrain. Classifies people as healthy, subjective cognitive decline, mild cognitive impairment or dementia from EEG recorded at home during sleep. I compared recurrent networks on hypnograms with machine learning and deep learning models on sleep macrostructure and microstructure features. Combining both feature sets worked best: 87.7% accuracy when separating healthy and SCI from MCI and dementia.',
       es: 'Realizado en Bitbrain. Clasifica a personas como sanas, con deterioro cognitivo subjetivo, deterioro cognitivo leve o demencia a partir del EEG registrado en casa durante el sueño. Comparé redes recurrentes sobre hipnogramas con modelos de machine learning y deep learning sobre features de macroestructura y microestructura del sueño. La combinación de ambos conjuntos dio los mejores resultados: 87,7 % de accuracy al separar sanos y SCI de MCI y demencia.',
@@ -29,7 +29,7 @@ export const projects: Project[] = [
     title: { en: 'ChessHub: online chess with a battle pass', es: 'ChessHub: ajedrez online con pase de batalla' },
     tag: 'college',
     year: '2024',
-    course: { subject: { en: 'Software Project', es: 'Proyecto Software' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Software Project', es: 'Proyecto Software' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'A web and mobile chess game built by a team of eight: local and online games, synchronous and asynchronous modes, matchmaking by level, rankings, in-game chat and a battle pass that unlocks piece designs. I worked on the backend and was the project manager, running meetings, distributing tasks and writing the reports.',
       es: 'Un juego de ajedrez web y móvil desarrollado por un equipo de ocho personas: partidas locales y online, modos síncrono y asíncrono, emparejamiento por nivel, rankings, chat en partida y un pase de batalla que desbloquea diseños de piezas. Trabajé en el backend y fui el director del proyecto: reuniones, reparto de tareas y redacción de las memorias.',
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     title: { en: 'Worldwide migration flows analysis', es: 'Análisis de los flujos migratorios mundiales' },
     tag: 'college',
     year: '2024',
-    course: { subject: { en: 'Information Technology in the Enterprise', es: 'Tecnologías de la Información en la Empresa' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Information Technology in the Enterprise', es: 'Tecnologías de la Información en la Empresa' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'A Power BI report that analyses migration flows between countries around the world.',
       es: 'Un informe de Power BI que analiza los flujos migratorios entre países de todo el mundo.',
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     title: { en: 'Big data and blockchain', es: 'Big data y blockchain' },
     tag: 'college',
     year: '2024',
-    course: { subject: { en: 'Distributed Information Systems', es: 'Sistemas de Información Distribuidos' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Distributed Information Systems', es: 'Sistemas de Información Distribuidos' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'A study of how blockchain and big data meet in fintech: storing and analysing blockchain-backed data, fraud detection and forecasting in crypto markets, and where AI fits in.',
       es: 'Un estudio de cómo se combinan blockchain y big data en el sector fintech: almacenamiento y análisis de datos sobre blockchain, detección de fraude y predicción en mercados cripto, y el papel de la IA.',
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     title: { en: 'Choosing a database system for the European Space Agency', es: 'Elección de un SGBD para la Agencia Espacial Europea' },
     tag: 'college',
     year: '2024',
-    course: { subject: { en: 'Databases II', es: 'Bases de Datos II' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Databases II', es: 'Bases de Datos II' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Evaluates relational and NoSQL database systems against the data ESA handles (telemetry, orbital, geospatial and media data) and recommends a solution. Done in a team of three.',
       es: 'Evalúa sistemas gestores de bases de datos relacionales y NoSQL frente a los datos que maneja la ESA (telemetría, datos orbitales, geoespaciales y multimedia) y recomienda una solución. Trabajo en equipo de tres personas.',
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     title: { en: 'Multi-agent simulation of a beach tennis championship', es: 'Simulación multiagente de un campeonato de palas' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Decision Support Systems', es: 'Sistemas de Ayuda a la Toma de Decisiones' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Decision Support Systems', es: 'Sistemas de Ayuda a la Toma de Decisiones' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'An organiser agent and player agents that run a round-robin championship by passing messages, with a simple interface to follow the results.',
       es: 'Un agente organizador y agentes jugadores que disputan un campeonato todos contra todos mediante paso de mensajes, con una interfaz sencilla para seguir los resultados.',
@@ -97,7 +97,7 @@ export const projects: Project[] = [
     title: { en: 'Evaluating Odoo as a company ERP', es: 'Evaluación de Odoo como ERP de empresa' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Information Systems II', es: 'Sistemas de Información II' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Information Systems II', es: 'Sistemas de Información II' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'A report for the CIO of a fictional marketing company assessing Odoo 17 Community: installation, project and product management, customer and employee relations, finance, accounting and business intelligence.',
       es: 'Un informe para el CIO de una empresa de marketing ficticia que evalúa Odoo 17 Community: instalación, gestión de proyectos y productos, relación con clientes y empleados, finanzas, contabilidad e inteligencia de negocio.',
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     title: { en: 'Classification workflows with KNIME and Weka', es: 'Flujos de clasificación con KNIME y Weka' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Decision Support Systems', es: 'Sistemas de Ayuda a la Toma de Decisiones' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Decision Support Systems', es: 'Sistemas de Ayuda a la Toma de Decisiones' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Builds KNIME workflows that prepare data, apply rule engines and call Weka classifiers, then evaluates the resulting models.',
       es: 'Construye flujos en KNIME que preparan los datos, aplican motores de reglas y llaman a clasificadores de Weka, y evalúa los modelos resultantes.',
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     title: { en: 'Data mining on a flights data mart', es: 'Minería de datos sobre un data mart de vuelos' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Data Warehousing and Data Mining', es: 'Almacenes y Minería de Datos' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Data Warehousing and Data Mining', es: 'Almacenes y Minería de Datos' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Looks for the factors that predict flight delays (origin and destination airport, airline, aircraft model, time of day) using classification models on our own data mart.',
       es: 'Busca los factores que predicen los retrasos de los vuelos (aeropuerto de origen y destino, aerolínea, modelo de avión, franja horaria) con modelos de clasificación sobre nuestro propio data mart.',
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     title: { en: 'Linear models for regression and classification', es: 'Modelos lineales de regresión y clasificación' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Data Warehousing and Data Mining', es: 'Almacenes y Minería de Datos' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Data Warehousing and Data Mining', es: 'Almacenes y Minería de Datos' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Three problems solved with linear methods, from predicting beer quality to a classification task, with the statistics needed to judge each model.',
       es: 'Tres problemas resueltos con métodos lineales, desde predecir la calidad de la cerveza hasta una tarea de clasificación, con la estadística necesaria para valorar cada modelo.',
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     title: { en: 'Reports and queries on a flights data mart', es: 'Informes y consultas sobre un data mart de vuelos' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Data Warehousing and Data Mining', es: 'Almacenes y Minería de Datos' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Data Warehousing and Data Mining', es: 'Almacenes y Minería de Datos' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Designs a data mart for flight data and writes the analytical queries and reports on top of it, with the results shown in a visualisation tool.',
       es: 'Diseña un data mart con datos de vuelos y escribe sobre él las consultas analíticas e informes, con los resultados en una herramienta de visualización.',
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     title: { en: 'Parcel delivery times with a probabilistic algorithm', es: 'Tiempos de entrega de paquetes con un algoritmo probabilista' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Simulates a courier service between two companies on a road graph and estimates delivery times with a probabilistic algorithm. Includes a Python generator for the input graphs.',
       es: 'Simula un servicio de mensajería entre dos empresas sobre un grafo de carreteras y estima los tiempos de entrega con un algoritmo probabilista. Incluye un generador en Python de los grafos de entrada.',
@@ -178,7 +178,7 @@ export const projects: Project[] = [
     title: { en: 'Latin squares: SAT reduction against backtracking', es: 'Cuadrados latinos: reducción a SAT frente a backtracking' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Solves Latin squares in two ways, by reducing them to SAT and handing them to a solver, and with my own backtracking implementation, then compares both on boards of different sizes and fill levels.',
       es: 'Resuelve cuadrados latinos de dos formas, reduciéndolos a SAT para un solver y con una implementación propia de backtracking, y compara ambas en tableros de distintos tamaños y niveles de relleno.',
@@ -194,7 +194,7 @@ export const projects: Project[] = [
     title: { en: 'Sorting algorithms compared', es: 'Comparativa de algoritmos de ordenación' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Implements QuickSort, RadixSort and BubbleSort and measures their running times on random and real data.',
       es: 'Implementa QuickSort, RadixSort y BubbleSort y mide sus tiempos de ejecución con datos aleatorios y reales.',
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     title: { en: 'Probabilistic primality tests', es: 'Tests de primalidad probabilistas' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
     summary: {
       en: "Tests primality with an algorithm based on Fermat's little theorem and with Miller-Rabin, and looks at the false witnesses that can fool them.",
       es: 'Comprueba la primalidad con un algoritmo basado en el pequeño teorema de Fermat y con Miller-Rabin, y estudia los falsos testigos que pueden engañarlos.',
@@ -223,7 +223,7 @@ export const projects: Project[] = [
     title: { en: 'LZ78 and Huffman compression', es: 'Compresión LZ78 y Huffman' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Algorithms for Hard Problems', es: 'Algoritmia para Problemas Difíciles' }, year: 4, institution: 'EINA' },
     summary: {
       en: 'Implements both algorithms for strings of variable length and compares the compression each achieves.',
       es: 'Implementa ambos algoritmos para cadenas de longitud variable y compara la compresión que logra cada uno.',
@@ -236,7 +236,7 @@ export const projects: Project[] = [
     title: { en: 'PieceyCars: a marketplace for car parts', es: 'PieceyCars: un marketplace de piezas de coche' },
     tag: 'college',
     year: '2023',
-    course: { subject: { en: 'Web Development II', es: 'Desarrollo Web II' }, year: 3, institution: 'UCC' },
+    course: { level: 'bachelor', subject: { en: 'Web Development II', es: 'Desarrollo Web II' }, year: 3, institution: 'UCC' },
     summary: {
       en: 'A web shop for car parts with user accounts, sessions and a SQLite database, built with Flask.',
       es: 'Una tienda web de piezas de coche con cuentas de usuario, sesiones y una base de datos SQLite, hecha con Flask.',
@@ -249,7 +249,7 @@ export const projects: Project[] = [
     title: { en: 'TodoBanco: a banking app for older people', es: 'TodoBanco: una app bancaria para personas mayores' },
     tag: 'college',
     year: '2022',
-    course: { subject: { en: 'Human-Computer Interaction', es: 'Interacción Persona-Ordenador' }, year: 2, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Human-Computer Interaction', es: 'Interacción Persona-Ordenador' }, year: 2, institution: 'EINA' },
     summary: {
       en: 'A prototype of a banking app for older people who find online banking hard. We gathered requirements from users and competitors, set usability and accessibility goals, and designed the interface prototype.',
       es: 'Un prototipo de app bancaria para personas mayores a las que les cuesta la banca online. Recogimos requisitos de usuarios y de la competencia, fijamos objetivos de usabilidad y accesibilidad, y diseñamos el prototipo de la interfaz.',
@@ -262,7 +262,7 @@ export const projects: Project[] = [
     title: { en: 'Foodietech: a business plan for a smart fridge', es: 'Foodietech: plan de negocio de una nevera inteligente' },
     tag: 'college',
     year: '2021',
-    course: { subject: { en: 'Business Management Fundamentals', es: 'Fundamentos de Administración de Empresas' }, year: 1, institution: 'EINA' },
+    course: { level: 'bachelor', subject: { en: 'Business Management Fundamentals', es: 'Fundamentos de Administración de Empresas' }, year: 1, institution: 'EINA' },
     summary: {
       en: 'A business plan for a fridge that tells you how healthy the food you put in and take out is: market and competition analysis, organisation and the financial numbers.',
       es: 'Un plan de negocio para una nevera que te dice cómo de saludable es lo que metes y sacas de ella: análisis de mercado y competencia, organización y números financieros.',

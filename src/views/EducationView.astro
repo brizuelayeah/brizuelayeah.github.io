@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Flag from '../components/Flag.astro';
 import LogoMark from '../components/LogoMark.astro';
 import TechList from '../components/TechList.astro';
 import { studies, levelOrder, institutionOf } from '../data/education';
@@ -121,9 +122,6 @@ const levels = levelOrder
                   <details class="plan">
                     <summary>
                       <span class="plan-title">{t('edu.studyPlan')}</span>
-                      <span class="mono meta plan-count">
-                        {subjects.length} {t('edu.subjects')}
-                      </span>
                     </summary>
                     <table>
                       <thead>
@@ -180,7 +178,10 @@ const levels = levelOrder
         {
           languages.map((l) => (
             <div class="lang-row">
-              <dt>{pick(l.name, lang)}</dt>
+              <dt>
+                <Flag country={l.country} />
+                {pick(l.name, lang)}
+              </dt>
               <dd class="level-badge">{pick(l.level, lang)}</dd>
               {l.note && <dd class="note">{pick(l.note, lang)}</dd>}
             </div>
@@ -333,11 +334,6 @@ const levels = levelOrder
     transition: color 120ms ease;
   }
 
-  .plan-count {
-    margin-left: auto;
-    white-space: nowrap;
-  }
-
   .plan table {
     margin-bottom: 1.5rem;
   }
@@ -420,6 +416,9 @@ const levels = levelOrder
   }
 
   dt {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
     font-family: var(--serif);
     font-size: 1.25rem;
   }

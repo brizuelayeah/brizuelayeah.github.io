@@ -64,7 +64,7 @@ const counts = Object.fromEntries(tags.map((tag) => [tag, projects.filter((p) =>
         projects.map((p) => (
           <li class="project" id={p.id} data-tag={p.tag} data-title={pick(p.title, lang)}>
             <div class="side">
-              <span class={`tag tag-${p.tag}`}>{t(`proj.tag.${p.tag}`)}</span>
+              <span class={`tag tag-${p.tag}`}>{t(`proj.tag.${p.tag}`)}{p.course && ` - ${t(`proj.level.${p.course.level}`)}`}</span>
               <span class="mono meta">{p.year}</span>
             </div>
             <article class="main">

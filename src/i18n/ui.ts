@@ -60,10 +60,7 @@ const strings = {
     en: 'Where I have worked, what I did there and what I took away from it.',
     es: 'Dónde he trabajado, qué hice y qué me llevé de cada sitio.',
   },
-  'exp.volunteering': {
-    en: 'I have also volunteered in two Erasmus+ social projects, in Turkey and Italy.',
-    es: 'También he participado como voluntario en dos proyectos sociales Erasmus+, en Turquía e Italia.',
-  },
+  'exp.volunteering': { en: 'Volunteering', es: 'Voluntariado' },
   'exp.learnt': { en: 'What I learnt', es: 'Lo que aprendí' },
   'exp.technologies': { en: 'Technologies', es: 'Tecnologías' },
 
@@ -73,7 +70,6 @@ const strings = {
     es: 'Dónde he estudiado, las asignaturas de mi grado y los idiomas que hablo.',
   },
   'edu.studyPlan': { en: 'Study plan', es: 'Plan de estudios' },
-  'edu.subjects': { en: 'subjects', es: 'asignaturas' },
   'edu.projects': { en: 'Projects', es: 'Proyectos' },
   'edu.year': { en: 'Year', es: 'Curso' },
   'edu.subject': { en: 'Subject', es: 'Asignatura' },
@@ -110,6 +106,8 @@ const strings = {
   'proj.tag.personal': { en: 'Personal', es: 'Personal' },
   'proj.tag.business': { en: 'Business', es: 'Negocio' },
   'proj.tag.college': { en: 'College', es: 'Universidad' },
+  'proj.level.bachelor': { en: 'Bachelor', es: 'Grado' },
+  'proj.level.master': { en: 'Master', es: 'Máster' },
   'proj.repo': { en: 'Code on GitHub', es: 'Código en GitHub' },
   'proj.demo': { en: 'Live', es: 'Ver en línea' },
   'proj.report': { en: 'Report', es: 'Memoria' },

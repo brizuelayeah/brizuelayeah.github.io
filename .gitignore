@@ -5,3 +5,6 @@ dist/
 .env.*
 .DS_Store
 Thumbs.db
+
+# Full-size original; the site uses src/assets/photos/oscar-brizuela.jpg
+/personal_photo.jpg

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import TechList from '../components/TechList.astro';
+import { siGithub } from 'simple-icons';
 import { profile } from '../data/profile';
 import { experience } from '../data/experience';
 import { studies } from '../data/education';
@@ -39,9 +40,26 @@ const groups = categoryOrder
         {profile.intro.map((p) => <p>{pick(p, lang)}</p>)}
       </div>
       <ul class="links">
-        <li><a href={pagePath(lang, 'contact')}>{t('home.writeToMe')}</a></li>
-        <li><a class="external" href={profile.links.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
-        <li><a class="external" href={profile.links.github} rel="me noopener" target="_blank">GitHub</a></li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M5.5 4.5h13l3 8.5v6.5h-19V13z"></path>
+            <path d="M2.5 13H8l1.5 2.75h5L16 13h5.5"></path>
+          </svg>
+          <a href={pagePath(lang, 'contact')}>{t('home.writeToMe')}</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="1" y="1" width="22" height="22" rx="2" fill="#0a66c2"></rect>
+            <path
+              fill="#fff"
+              d="M4.4 9.3h3.2v10.2H4.4zM6 4.2a1.86 1.86 0 1 1 0 3.72A1.86 1.86 0 0 1 6 4.2zM9.6 9.3h3.07v1.4h.04c.43-.8 1.47-1.66 3.03-1.66 3.24 0 3.84 2.13 3.84 4.9v5.56h-3.2v-4.93c0-1.18-.02-2.69-1.64-2.69-1.64 0-1.89 1.28-1.89 2.6v5.02H9.6z"></path>
+          </svg>
+          <a class="external" href={profile.links.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={siGithub.path}></path></svg>
+          <a class="external" href={profile.links.github} rel="me noopener" target="_blank">GitHub</a>
+        </li>
       </ul>
     </div>
     <div class="photo">
@@ -133,6 +151,18 @@ const groups = categoryOrder
     padding: 0;
     list-style: none;
     font-weight: 500;
+  }
+
+  .links li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .links svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
   }
 
   .photo {

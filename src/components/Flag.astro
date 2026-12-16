@@ -1,0 +1,25 @@
+---
+import type { Country } from '../data/types';
+
+interface Props {
+  country: Country;
+}
+
+const { country } = Astro.props;
+---
+
+{/* Decorative: the country or language is always written next to it. */}
+<img class="flag" src={`/flags/${country}.svg`} width="20" height="15" alt="" decoding="async" />
+
+<style>
+  .flag {
+    display: inline-block;
+    flex: none;
+    width: 20px;
+    height: 15px;
+    vertical-align: -0.1em;
+    border-radius: 1px;
+    outline: 1px solid rgb(28 27 25 / 0.12);
+    outline-offset: -1px;
+  }
+</style>
